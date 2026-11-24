@@ -1,0 +1,19 @@
+# Environment and editor
+.venv/
+.vscode/
+.playwright-mcp/
+__pycache__/
+.ipynb_checkpoints/
+
+# Teacher's exercise repo (separate clone, read-only for us)
+SY.26-27_CCADMACL_EXERCISES/
+
+# Course documents from the faculty
+FINAL_PROJECT/RUBRICS/
+
+# Duplicate kept at the root until it is cleaned up; the tracked copy is in exercises/Exercise_2/
+/Feature_Selection_80-20.html
+
+# Downloaded raw data (re-download with the audit scripts)
+FINAL_PROJECT/data_audit/raw/
+*.Rdata

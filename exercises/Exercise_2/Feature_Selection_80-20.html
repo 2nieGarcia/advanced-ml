@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 80/20 of Phone Prices</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e1da; --grid:rgba(0,0,0,.07);
+  --blue:#2a78d6; --orange:#eb6834; --green:#3a9d5d; --red:#d1495b; --gray:#c4c4c4; --soft:#eef3fb;
+  --c0:#7fb3e8; --blue-ink:#1f5fae; --orange-ink:#b4491c; --green-ink:#2b7a47; --c1:#3a9d5d; --c2:#eb6834; --c3:#8e5bd1;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121316; --card:#1b1d22; --ink:#ececec; --muted:#a3a7ad; --line:#2c2f36; --grid:rgba(255,255,255,.08);
+    --gray:#4a4d55; --soft:#1f2a3a; --blue-ink:#8fc0f0; --orange-ink:#f3976d; --green-ink:#74c994; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121316; --card:#1b1d22; --ink:#ececec; --muted:#a3a7ad; --line:#2c2f36; --grid:rgba(255,255,255,.08);
+  --gray:#4a4d55; --soft:#1f2a3a; --blue-ink:#8fc0f0; --orange-ink:#f3976d; --green-ink:#74c994; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 20px}
+main{max-width:980px;margin:0 auto;padding-block:40px 120px}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;margin:.2em 0 .3em;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.5vw,2rem);margin:0 0 .4em;letter-spacing:-.01em}
+h3{margin:.2em 0 .3em;font-size:1.1rem}
+p{margin:.5em 0;color:var(--ink)}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-ink);font-weight:600}
+section{margin-top:96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.chart{position:relative;width:100%;height:340px}
+.chart.tall{height:540px}
+.stat{font-size:clamp(2.2rem,7vw,4rem);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat small{font-size:.35em;color:var(--muted);font-weight:500;letter-spacing:0}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:28px}
+.callout{background:var(--soft);padding:14px 18px;border-radius:10px;margin:18px 0}
+.callout.warn{background:color-mix(in srgb,var(--orange) 14%,var(--card))}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;color:#fff}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 6px;border-radius:5px}
+/* split dots */
+.split{display:grid;grid-template-columns:4fr 1fr;gap:18px;align-items:start}
+.dots{display:flex;flex-wrap:wrap;gap:4px;min-height:40px}
+.dot{width:12px;height:12px;border-radius:3px}
+.pool .dot{width:12px;height:12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.step b{display:block;font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.arrow{color:var(--muted)}
+/* methods */
+.method dl{margin:10px 0 0;font-size:.9rem}
+.method dt{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.method dd{margin:0}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.meter span{display:block;height:100%;width:0;border-radius:99px}
+/* confusion */
+.cm{display:grid;grid-template-columns:auto repeat(4,1fr);gap:4px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm div{padding:12px 0;text-align:center;border-radius:6px;font-weight:600}
+.cm .h{font-weight:500;color:var(--muted);font-size:.8rem;padding:6px}
+.venn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.88rem;background:var(--card)}
+.chip.all{border-color:var(--green);color:var(--green-ink);font-weight:600}
+.chip.some{border-color:var(--orange);color:var(--orange-ink)}
+.chip.none{color:var(--muted);text-decoration:line-through}
+footer{margin-top:80px;font-size:.85rem;color:var(--muted)}
+@media (max-width:640px){ .split{grid-template-columns:1fr} .chart.tall{height:600px} }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="eyebrow">Exercise 2 · Feature Selection · Mobile Price Classification</div>
+  <h1>20% of the features do 100% of the work.</h1>
+  <p class="muted" style="max-width:640px">Two "80/20 rules" ran through this exercise. One is how we split the data: 80% to learn, 20% to test. The other is what we found: 4 of 20 phone specs predict the price as well as all 20 together.</p>
+  <div class="hero-stats">
+    <div class="card"><div class="stat"><span class="count" data-to="4">0</span><small> / 20 features</small></div><p class="muted">needed by the filter and embedded methods</p></div>
+    <div class="card"><div class="stat"><span class="count" data-to="96.75" data-dec="2">0</span><small> %</small></div><p class="muted">test accuracy with those 4 (all 20: 96.50%)</p></div>
+    <div class="card"><div class="stat"><span class="count" data-to="48.3" data-dec="1">0</span><small> %</small></div><p class="muted">of all Random Forest importance belongs to <b>RAM</b> alone</p></div>
+  </div>
+</header>
+
+<!-- 1. split -->
+<section id="split">
+  <div class="eyebrow">80/20 rule #1</div>
+  <h2>Split first: 1,600 phones to learn, 400 to test</h2>
+  <p>Each square below is 10 phones. Colors are the 4 price ranges. The dataset is perfectly balanced: 500 phones per range. <code>stratify=y</code> keeps that balance in both parts, so the test set is a fair mini-copy of the whole.</p>
+  <div class="card" style="margin-top:16px">
+    <div class="split">
+      <div><h3>Training · 80%</h3><div class="dots" id="trainDots"></div></div>
+      <div><h3>Test · 20%</h3><div class="dots" id="testDots"></div></div>
+    </div>
+    <div class="dots pool" id="poolDots" style="margin-top:6px"></div>
+    <div class="legend"><span><i style="background:var(--c0)"></i>0 · low</span><span><i style="background:var(--c1)"></i>1 · medium</span><span><i style="background:var(--c2)"></i>2 · high</span><span><i style="background:var(--c3)"></i>3 · very high</span></div>
+  </div>
+  <div class="callout warn"><b>Golden rule:</b> the test set is locked away. Feature selection, scaling and training all see only the 1,600 training phones. The 400 test phones are used once, at the end. Otherwise the score is too optimistic, because information leaked from the test set into the model.</div>
+</section>
+
+<!-- 2. pipeline -->
+<section id="pipeline">
+  <div class="eyebrow">What we did</div>
+  <h2>The pipeline, step by step</h2>
+  <div class="pipe" style="margin-top:16px">
+    <div class="step"><b>1</b>Load 2,000 phones</div><span class="arrow">→</span>
+    <div class="step"><b>2</b>Rename 20 columns</div><span class="arrow">→</span>
+    <div class="step"><b>3</b>Split 80 / 20</div><span class="arrow">→</span>
+    <div class="step"><b>4</b>Scale (fit on train only)</div><span class="arrow">→</span>
+    <div class="step"><b>5</b>Baseline: all 20</div><span class="arrow">→</span>
+    <div class="step"><b>6</b>Select features ×3</div><span class="arrow">→</span>
+    <div class="step"><b>7</b>Same LogisticRegression</div><span class="arrow">→</span>
+    <div class="step"><b>8</b>Compare on test</div>
+  </div>
+  <p class="muted" style="margin-top:14px">Why <b>scale</b>? RAM is in the thousands (MB) and ClockSpeed is about 0.5–3 (GHz). Without scaling, logistic regression and RFE would treat big numbers as more important just because of their size. Why the <b>same classifier</b> every time? Then the only thing that changes is <i>which features</i> it sees, so the comparison is fair.</p>
+</section>
+
+<!-- 3. pareto -->
+<section id="pareto">
+  <div class="eyebrow">80/20 rule #2 · Pareto</div>
+  <h2>A few specs carry almost all the signal</h2>
+  <p>The bars show each spec's share of Random Forest importance. The line adds them up from left to right. The top 4 specs (20% of the columns) hold <b>67%</b> of all importance. The other 16 split the rest in small crumbs.</p>
+  <div class="card" style="margin-top:16px"><div class="chart"><canvas id="cParetoChart"></canvas></div></div>
+  <div class="callout">This is the core idea of feature selection: most columns are <b>noise</b> for this question. Bluetooth, WiFi, DualSim, 3G and 4G say almost nothing about the price.</div>
+</section>
+
+<!-- 4. methods -->
+<section id="methods">
+  <div class="eyebrow">Three ways to find the signal</div>
+  <h2>Filter · Wrapper · Embedded</h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card method"><span class="tag" style="background:#1f5fae">Filter</span><h3>SelectKBest + ANOVA F</h3>
+      <p class="muted">Scores each feature <b>alone</b> against the label. No model involved.</p>
+      <dl><dt>When</dt><dd>Before training</dd><dt>Speed</dt><dd><div class="meter"><span data-w="95" style="background:var(--blue)"></span></div></dd><dt>Sees feature teamwork?</dt><dd>No</dd></dl></div>
+    <div class="card method w"><span class="tag" style="background:#b4491c">Wrapper</span><h3>RFECV</h3>
+      <p class="muted">Trains the model, drops the weakest feature, repeats. Cross-validation picks the best count.</p>
+      <dl><dt>When</dt><dd>Around the model</dd><dt>Speed</dt><dd><div class="meter"><span data-w="25" style="background:var(--orange)"></span></div></dd><dt>Sees feature teamwork?</dt><dd>Yes</dd></dl></div>
+    <div class="card method e"><span class="tag" style="background:#2b7a47">Embedded</span><h3>Random Forest + SelectFromModel</h3>
+      <p class="muted">The forest measures importance while it trains. Keeps features above the average.</p>
+      <dl><dt>When</dt><dd>During training</dd><dt>Speed</dt><dd><div class="meter"><span data-w="70" style="background:var(--green)"></span></div></dd><dt>Sees feature teamwork?</dt><dd>Yes</dd></dl></div>
+  </div>
+</section>
+
+<!-- 5. filter -->
+<section id="filter">
+  <div class="eyebrow" style="color:var(--blue-ink)">Part 1 · Filter</div>
+  <h2>RAM's F-score is 110× the next one</h2>
+  <p>The F-score asks: is the average value of this feature very different between the 4 price ranges? RAM scores <b>2,833</b>. Battery, in second place, scores 25.7. The axis is <b>logarithmic</b>, otherwise every other bar would be invisible.</p>
+  <div class="card" style="margin-top:16px"><div class="chart tall"><canvas id="cFilter"></canvas></div></div>
+  <p class="muted">Kept (k = 4): RAM, Battery, PixelWidth, PixelHeight → <b>96.75%</b> test accuracy.</p>
+</section>
+
+<!-- 6. wrapper -->
+<section id="wrapper">
+  <div class="eyebrow" style="color:var(--orange-ink)">Part 2 · Wrapper</div>
+  <h2>Accuracy climbs, peaks, then slowly drops</h2>
+  <p>RFECV tried every feature count from 1 to 20. The line is the mean cross-validation accuracy and the shaded band is ± 1 std. RAM alone already gets <b>75%</b>. The curve flattens at <b>5</b> features. Adding more after 7 makes it slightly <i>worse</i>: the extra features are noise the model starts to fit.</p>
+  <div class="card" style="margin-top:16px"><div class="chart"><canvas id="cWrapper"></canvas></div></div>
+  <p class="muted">Kept (7): Battery, Storage, Weight, PixelHeight, PixelWidth, RAM, WiFi → <b>99.0%</b> test accuracy.</p>
+</section>
+
+<!-- 7. embedded -->
+<section id="embedded">
+  <div class="eyebrow" style="color:var(--green-ink)">Part 3 · Embedded</div>
+  <h2>Above the line stays, below the line goes</h2>
+  <p>The red line is the threshold: the average importance (1 / 20 = 0.05). The same 4 features as the filter clear it, even though the two methods work in completely different ways.</p>
+  <div class="card" style="margin-top:16px"><div class="chart tall"><canvas id="cEmbedded"></canvas></div></div>
+</section>
+
+<!-- 8. compare -->
+<section id="compare">
+  <div class="eyebrow">Results</div>
+  <h2>Fewer features, same or better accuracy</h2>
+  <div class="card" style="margin-top:16px"><div class="chart"><canvas id="cCompare"></canvas></div></div>
+  <div class="card" style="margin-top:18px">
+    <h3>Who agreed on what</h3>
+    <div class="venn">
+      <span class="chip all">RAM · 3/3</span><span class="chip all">Battery · 3/3</span><span class="chip all">PixelWidth · 3/3</span><span class="chip all">PixelHeight · 3/3</span>
+      <span class="chip some">Weight · 1/3</span><span class="chip some">Storage · 1/3</span><span class="chip some">WiFi · 1/3</span>
+      <span class="chip none">Bluetooth</span><span class="chip none">DualSim</span><span class="chip none">ThreeG</span><span class="chip none">FourG</span><span class="chip none">TouchScreen</span><span class="chip none">+ 6 more</span>
+    </div>
+    <p class="muted" style="margin-top:10px">When methods that work in different ways agree, we can trust the result more.</p>
+  </div>
+</section>
+
+<!-- 9. going further -->
+<section id="cv">
+  <div class="eyebrow">Going further · Section 14</div>
+  <h2>Is 99% really better than 96.75%?</h2>
+  <p>The test set has 400 phones, so the gap is about <b>9 phones</b>. One split can be lucky. 10-fold cross-validation scores each feature set 10 times. The bar shows the range (mean ± std), the dot is the mean.</p>
+  <div class="card" style="margin-top:16px"><div class="chart"><canvas id="cCV"></canvas></div></div>
+  <p class="muted">The 4-feature sets tie with all 20. The wrapper is ahead, but its features were also chosen on this training data, so its score is an upper bound.</p>
+</section>
+
+<section id="stability">
+  <div class="eyebrow">Going further · Section 15</div>
+  <h2>Run it 20 times: which features keep coming back?</h2>
+  <p>RFECV ran 20 times, each time on a random 80% of the training data. Five features were chosen <b>every single time</b>. WiFi made it only 4 times out of 20, so its spot in Part 2 was luck.</p>
+  <div class="card" style="margin-top:16px"><div class="chart"><canvas id="cStable"></canvas></div></div>
+  <div class="callout">The 5 stable features (RAM, Battery, PixelWidth, PixelHeight, <b>Weight</b>) reach <b>98.0%</b> test accuracy. Weight is the feature the filter and the embedded method both missed.</div>
+</section>
+
+<section id="perm">
+  <div class="eyebrow">Going further · Section 16</div>
+  <h2>Second opinion: permutation importance</h2>
+  <p>Shuffle one feature on the test set and see how much the accuracy drops. If the model really needs a feature, the accuracy falls a lot. Shuffling RAM costs <b>61 points</b>. Most other features cost about 0.</p>
+  <div class="card" style="margin-top:16px"><div class="chart"><canvas id="cPerm"></canvas></div></div>
+</section>
+
+<section id="ksweep">
+  <div class="eyebrow">Going further · Section 17</div>
+  <h2>Was k = 4 a good guess?</h2>
+  <p>k = 4 was given to us. Trying every k shows the curve rises steeply until 4, then stays nearly flat. So 4 features give almost all of the accuracy.</p>
+  <div class="card" style="margin-top:16px"><div class="chart"><canvas id="cK"></canvas></div></div>
+</section>
+
+<section id="confusion">
+  <div class="eyebrow">Going further · Section 18</div>
+  <h2>When it is wrong, it is only one step off</h2>
+  <p>Wrapper model on 400 test phones. Rows are the true price range, columns are the predicted one. All 4 mistakes are between neighbors. It never confuses low cost with very high cost.</p>
+  <div class="card" style="margin-top:16px">
+    <div class="cm" id="cm"></div>
+    <p class="muted" style="margin-top:10px">Rows = true · Columns = predicted</p>
+  </div>
+</section>
+
+<section id="takeaways">
+  <div class="eyebrow">Summary</div>
+  <h2>What to remember</h2>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3>1 · Most features are noise</h3><p class="muted">4–5 of 20 specs carry the price signal. RAM alone explains most of it.</p></div>
+    <div class="card"><h3>2 · Less can be more</h3><p class="muted">Dropping 15 features kept or improved accuracy, and makes the model simpler and faster.</p></div>
+    <div class="card"><h3>3 · Different methods, same answer</h3><p class="muted">Filter, wrapper and embedded agreed on the top 4. Agreement is evidence.</p></div>
+    <div class="card"><h3>4 · Don't trust one split</h3><p class="muted">A 0.02 gap on 400 phones can be luck. Use cross-validation and repeat the selection to check.</p></div>
+  </div>
+</section>
+
+<footer>Antonio B. Garcia Jr. · CCADMACL Exercise 2 · Dataset: Kaggle "Mobile Price Classification" (train.csv, 2,000 phones)</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D = {
+  f: {"RAM":2832.6,"Battery":25.7,"PixelWidth":17.6,"PixelHeight":11.9,"Thickness":3.7,"Cores":3.0,"Weight":2.9,"Storage":2.4,"ScreenHeight":2.1,"TalkTime":1.6,"TouchScreen":1.5,"ScreenWidth":1.3,"FourG":1.2,"MainCamera":1.0,"ClockSpeed":0.7,"DualSim":0.4,"FrontCamera":0.2,"ThreeG":0.2,"WiFi":0.2,"Bluetooth":0.1},
+  rf: {"RAM":0.4829,"Battery":0.073,"PixelWidth":0.0578,"PixelHeight":0.0556,"Weight":0.039,"Storage":0.035,"TalkTime":0.0304,"MainCamera":0.0299,"ScreenWidth":0.028,"ClockSpeed":0.0276,"ScreenHeight":0.0275,"FrontCamera":0.0258,"Thickness":0.0251,"Cores":0.0233,"FourG":0.007,"TouchScreen":0.007,"Bluetooth":0.007,"DualSim":0.0068,"WiFi":0.0065,"ThreeG":0.0048},
+  perm: {"RAM":0.6057,"Battery":0.1192,"PixelWidth":0.048,"PixelHeight":0.0357,"FrontCamera":0.0022,"MainCamera":0.0017,"FourG":0.0005,"Cores":-0.001,"ThreeG":-0.0013,"WiFi":-0.0013},
+  rfeMean: [0.7538,0.8237,0.8925,0.9525,0.9681,0.9669,0.9688,0.9619,0.9619,0.9594,0.955,0.9519,0.95,0.9481,0.9463,0.9437,0.945,0.9456,0.9481,0.9463],
+  rfeStd: [0.0302,0.0171,0.0139,0.007,0.0041,0.0064,0.0077,0.0078,0.0139,0.0147,0.0161,0.0098,0.0122,0.0061,0.0061,0.0052,0.0025,0.0073,0.0058,0.007],
+  kcv: [0.7575,0.8225,0.8919,0.9525,0.9475,0.9494,0.96,0.9613,0.9637,0.9625,0.9625,0.9631,0.9619,0.9631,0.9587,0.9575,0.9556,0.9556,0.9606,0.9563],
+  picks: {"Battery":20,"RAM":20,"Weight":20,"PixelHeight":20,"PixelWidth":20,"Storage":4,"WiFi":4,"ScreenHeight":3,"Bluetooth":1},
+  cv: {"All features (20)":[0.9563,0.0147],"Filter (4)":[0.9525,0.0129],"Wrapper (7)":[0.9725,0.0136],"Embedded (4)":[0.9525,0.0129]},
+  acc: [["Baseline",20,0.965,"--muted"],["Filter",4,0.9675,"--blue"],["Wrapper",7,0.99,"--orange"],["Embedded",4,0.9675,"--green"],["Stable 5",5,0.98,"--c3"]],
+  cm: [[100,0,0,0],[1,98,1,0],[0,1,99,0],[0,0,1,99]]
+};
+const TOP4 = ["RAM","Battery","PixelWidth","PixelHeight"];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+gsap.registerPlugin(ScrollTrigger, Flip);
+
+Chart.defaults.font.family = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+Chart.defaults.color = css("--muted");
+Chart.defaults.borderColor = css("--grid");
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.animation.duration = reduce ? 0 : 1200;
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+
+// Draws a dashed vertical line at options.vline.at (x-scale value) with a label.
+Chart.register({
+  id: "vline",
+  afterDatasetsDraw(c, _a, o) {
+    if (o.at == null) return;
+    const x = c.scales.x.getPixelForValue(o.at), a = c.chartArea, ctx = c.ctx;
+    ctx.save(); ctx.strokeStyle = css("--red"); ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, a.top); ctx.lineTo(x, a.bottom); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = css("--red"); ctx.font = "600 12px system-ui";
+    ctx.textAlign = o.align || "left"; ctx.fillText(o.label || "", x + (o.align === "right" ? -6 : 6), a.top + 14);
+    ctx.restore();
+  }
+});
+
+const onView = (sel, fn) => ScrollTrigger.create({ trigger: sel, start: "top 78%", once: true, onEnter: fn });
+const pct = v => (v * 100).toFixed(1) + "%";
+
+// hero counters
+document.querySelectorAll(".count").forEach(el => {
+  const to = +el.dataset.to, dec = +(el.dataset.dec || 0), o = { v: 0 };
+  gsap.to(o, { v: to, duration: reduce ? 0 : 1.6, ease: "power2.out", delay: .2,
+    onUpdate: () => el.textContent = o.v.toFixed(dec) });
+});
+if (!reduce) gsap.from("header > *", { y: 24, opacity: 0, stagger: .08, duration: .7, ease: "power2.out" });
+
+// section fade-ins
+if (!reduce) document.querySelectorAll("section").forEach(s =>
+  gsap.from(s.children, { scrollTrigger: { trigger: s, start: "top 82%" }, y: 30, opacity: 0, stagger: .08, duration: .6, ease: "power2.out" }));
+
+// 1. split dots: 200 squares = 2000 phones; every 5th of each class goes to test
+const classColors = ["--c0", "--c1", "--c2", "--c3"].map(css);
+const pool = document.getElementById("poolDots");
+const dots = [];
+for (let c = 0; c < 4; c++) for (let i = 0; i < 50; i++) {
+  const d = document.createElement("div"); d.className = "dot"; d.style.background = classColors[c];
+  d.dataset.test = (i % 5 === 4) ? "1" : "0"; pool.appendChild(d); dots.push(d);
+}
+onView("#split", () => {
+  const state = Flip.getState(dots);
+  dots.forEach(d => (d.dataset.test === "1" ? testDots : trainDots).appendChild(d));
+  pool.remove();
+  Flip.from(state, { duration: reduce ? 0 : 1.4, ease: "power3.inOut", stagger: { amount: .6, from: "random" } });
+});
+
+// pipeline + meters
+onView("#pipeline", () => !reduce && gsap.from("#pipeline .step, #pipeline .arrow", { x: -20, opacity: 0, stagger: .09, duration: .45 }));
+onView("#methods", () => document.querySelectorAll(".meter span").forEach(s =>
+  gsap.to(s, { width: s.dataset.w + "%", duration: reduce ? 0 : 1.2, ease: "power2.out" })));
+
+// 3. pareto
+onView("#pareto", () => {
+  const names = Object.keys(D.rf), vals = Object.values(D.rf);
+  let run = 0; const cum = vals.map(v => (run += v) * 100);
+  new Chart(cParetoChart, {
+    data: { labels: names, datasets: [
+      { type: "line", label: "Cumulative share", data: cum, yAxisID: "y2", borderColor: css("--orange"), backgroundColor: css("--orange"), pointRadius: 3, tension: .25 },
+      { type: "bar", label: "Importance share", data: vals.map(v => v * 100), backgroundColor: names.map(n => TOP4.includes(n) ? css("--blue") : css("--gray")), borderRadius: 4 }
+    ]},
+    options: { plugins: { tooltip: { callbacks: { label: c => c.dataset.label + ": " + c.parsed.y.toFixed(1) + "%" } }, vline: { at: 3.5, label: "Top 4 = 67%" } },
+      scales: { x: { ticks: { maxRotation: 60, minRotation: 45 } }, y: { title: { display: true, text: "Importance (%)" } },
+        y2: { position: "right", min: 0, max: 100, grid: { display: false }, title: { display: true, text: "Cumulative (%)" } } } }
+  });
+});
+
+// 5. filter
+onView("#filter", () => {
+  const names = Object.keys(D.f), vals = Object.values(D.f);
+  new Chart(cFilter, { type: "bar",
+    data: { labels: names, datasets: [{ label: "F-score", data: vals, backgroundColor: names.map(n => TOP4.includes(n) ? css("--blue") : css("--gray")), borderRadius: 4 }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false } },
+      scales: { x: { type: "logarithmic", title: { display: true, text: "ANOVA F-score (log scale)" } } } }
+  });
+});
+
+// 6. wrapper
+onView("#wrapper", () => {
+  const labels = D.rfeMean.map((_, i) => i + 1);
+  new Chart(cWrapper, { type: "line",
+    data: { labels, datasets: [
+      { label: "+1 std", data: D.rfeMean.map((m, i) => m + D.rfeStd[i]), borderWidth: 0, pointRadius: 0, fill: false },
+      { label: "−1 std", data: D.rfeMean.map((m, i) => m - D.rfeStd[i]), borderWidth: 0, pointRadius: 0, fill: "-1", backgroundColor: "rgba(235,104,52,.18)" },
+      { label: "Mean CV accuracy", data: D.rfeMean, borderColor: css("--orange"), backgroundColor: css("--orange"), pointRadius: 4, tension: .2 }
+    ]},
+    options: { plugins: { legend: { labels: { filter: i => i.text === "Mean CV accuracy" } }, vline: { at: 6, label: "Best = 7" },
+      tooltip: { callbacks: { label: c => c.dataset.label + ": " + pct(c.parsed.y) } } },
+      scales: { x: { title: { display: true, text: "Number of features" } }, y: { min: .7, max: 1, ticks: { callback: v => pct(v) } } } }
+  });
+});
+
+// 7. embedded
+onView("#embedded", () => {
+  const names = Object.keys(D.rf), vals = Object.values(D.rf);
+  new Chart(cEmbedded, { type: "bar",
+    data: { labels: names, datasets: [{ label: "Importance", data: vals, backgroundColor: vals.map(v => v > .05 ? css("--green") : css("--gray")), borderRadius: 4 }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false }, vline: { at: .05, label: "Threshold 0.05" } },
+      scales: { x: { title: { display: true, text: "Random Forest importance" } } } }
+  });
+});
+
+// 8. compare
+onView("#compare", () => {
+  new Chart(cCompare, { type: "bar",
+    data: { labels: D.acc.map(a => [a[0], a[1] + " features"]), datasets: [{ label: "Test accuracy", data: D.acc.map(a => a[2]), backgroundColor: D.acc.map(a => css(a[3])), borderRadius: 6 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => pct(c.parsed.y) } } },
+      scales: { y: { min: .9, max: 1, ticks: { callback: v => pct(v) } } } }
+  });
+});
+
+// 9. cv ranges
+onView("#cv", () => {
+  const names = Object.keys(D.cv), v = Object.values(D.cv), cols = ["--muted", "--blue", "--orange", "--green"].map(css);
+  new Chart(cCV, {
+    data: { labels: names, datasets: [
+      { type: "scatter", label: "Mean", data: v.map((m, i) => ({ x: names[i], y: m[0] })), backgroundColor: css("--ink"), pointRadius: 6 },
+      { type: "bar", label: "Mean ± std", data: v.map(m => [m[0] - m[1], m[0] + m[1]]), backgroundColor: cols.map(c => c + "66"), borderColor: cols, borderWidth: 2, borderRadius: 4, barPercentage: .4 }
+    ]},
+    options: { plugins: { tooltip: { callbacks: { label: c => Array.isArray(c.raw) ? pct(c.raw[0]) + " – " + pct(c.raw[1]) : "Mean " + pct(c.parsed.y) } } },
+      scales: { x: { type: "category" }, y: { min: .92, max: 1, ticks: { callback: v => pct(v) } } } }
+  });
+});
+
+// stability
+onView("#stability", () => {
+  const names = Object.keys(D.picks), vals = Object.values(D.picks);
+  new Chart(cStable, { type: "bar",
+    data: { labels: names, datasets: [{ label: "Times selected (of 20)", data: vals, backgroundColor: vals.map(v => v >= 15 ? css("--green") : css("--gray")), borderRadius: 4 }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false }, vline: { at: 15, label: "Stable ≥ 15", align: "right" } },
+      scales: { x: { min: 0, max: 20, title: { display: true, text: "Times selected out of 20 runs (11 other features: 0)" } } } }
+  });
+});
+
+// permutation vs impurity
+onView("#perm", () => {
+  const names = Object.keys(D.perm);
+  new Chart(cPerm, { type: "bar",
+    data: { labels: names, datasets: [
+      { label: "Permutation (accuracy drop)", data: names.map(n => D.perm[n]), backgroundColor: css("--blue"), borderRadius: 4 },
+      { label: "RF impurity importance", data: names.map(n => D.rf[n]), backgroundColor: css("--gray"), borderRadius: 4 }
+    ]},
+    options: { scales: { x: { ticks: { maxRotation: 45, minRotation: 30 } } } }
+  });
+});
+
+// k sweep
+onView("#ksweep", () => {
+  new Chart(cK, { type: "line",
+    data: { labels: D.kcv.map((_, i) => i + 1), datasets: [{ label: "Mean 10-fold CV accuracy", data: D.kcv, borderColor: css("--blue"), backgroundColor: css("--blue"), pointRadius: 4, tension: .2 }] },
+    options: { plugins: { vline: { at: 3, label: "k = 4" }, tooltip: { callbacks: { label: c => pct(c.parsed.y) } } },
+      scales: { x: { title: { display: true, text: "k (features kept by SelectKBest)" } }, y: { min: .7, max: 1, ticks: { callback: v => pct(v) } } } }
+  });
+});
+
+// confusion matrix
+const cmEl = document.getElementById("cm"), lab = ["Low", "Med", "High", "V.High"];
+cmEl.innerHTML = '<div class="h"></div>' + lab.map(l => `<div class="h">${l}</div>`).join("") +
+  D.cm.map((row, r) => `<div class="h" style="text-align:right">${lab[r]}</div>` + row.map((v, c) => {
+    const bg = r === c ? `rgba(42,120,214,${.25 + v / 140})` : v ? "rgba(209,73,91,.75)" : "transparent";
+    return `<div class="cell" style="background:${bg};color:${r === c || v ? "#fff" : "var(--muted)"}">${v}</div>`;
+  }).join("")).join("");
+onView("#confusion", () => !reduce && gsap.from("#cm .cell", { scale: 0, opacity: 0, stagger: { each: .04, grid: [4, 4], from: "start" }, duration: .4, ease: "back.out(2)" }));
+</script>
+</body>
+</html>
