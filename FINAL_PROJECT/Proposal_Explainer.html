@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Proposal, Explained</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1b1b1a; --ink2:#52514e; --muted:#898781; --line:#e3e1da;
+  --blue:#2a78d6; --blue-soft:#e3eefc; --orange:#eb6834; --red:#e34948; --green:#1baf7a; --dot:#c9c7c0;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121211; --card:#1c1c1b; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8d86; --line:#2f2f2c;
+    --blue:#3987e5; --blue-soft:#1b2a3f; --orange:#d95926; --red:#e66767; --green:#199e70; --dot:#55534e;
+    --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121211; --card:#1c1c1b; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8d86; --line:#2f2f2c;
+  --blue:#3987e5; --blue-soft:#1b2a3f; --orange:#d95926; --red:#e66767; --green:#199e70; --dot:#55534e;
+  --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.tab{flex:1 1 260px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit}
+.tab b{display:block;font-size:16px}
+.tab span{color:var(--ink2);font-size:13px}
+.tab[aria-selected="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#1c5cab;color:#fff;margin-bottom:4px}
+.tag.alt{background:var(--ink2);color:var(--bg)}
+.tab .tag{color:#fff;font-size:11px}
+.tab .tag.alt{color:var(--bg)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:var(--shadow)}
+.kicker{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.hint{color:var(--ink2);font-size:13px;margin:4px 0 12px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.row>*{flex:1 1 300px;min-width:0}
+svg{max-width:100%;height:auto;display:block}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink2)}
+.stat.no b{color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.pill[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.pill.dashed{border-style:dashed}
+.chip-info{margin-top:12px;border-left:3px solid var(--blue);padding:8px 12px;background:var(--blue-soft);border-radius:0 8px 8px 0;min-height:44px;font-size:14px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s}
+.verdict{font-weight:600;margin-top:8px}
+.qa-filters{margin-bottom:12px}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--card);text-align:left;font:inherit;color:var(--ink)}
+.q .badge{font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.04em}
+.q .qt{font-weight:600;display:block;margin:2px 0}
+.q .a{display:none;color:var(--ink2);font-size:14px;margin-top:6px}
+.q[aria-expanded="true"]{border-color:var(--blue)}
+.q[aria-expanded="true"] .a{display:block}
+.q .more{font-size:12px;color:var(--ink2)}
+.q[aria-expanded="true"] .more{display:none}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.limits li{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink2)}
+.term{border-bottom:1.5px dotted var(--blue);cursor:help;position:relative}
+.term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;left:0;top:130%;z-index:9;width:min(260px,70vw);background:var(--ink);color:var(--bg);font-size:13px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:8px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:20;max-width:240px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+footer{color:var(--ink2);font-size:12px;margin-top:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Our proposal, explained</h1>
+  <p class="sub">Two topics for SDG 13 Climate Action. Click through each part, and practise the questions at the bottom.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-topic="t1"><span class="tag">Priority</span><b>Topic 1 · Stressed leaves</b><span>Rank plants by heat and drought stress from leaf colour</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-topic="t2"><span class="tag alt">Backup</span><b>Topic 2 · Hot and humid days</b><span>Does a one-number heat alarm miss unusual weather in the Philippines?</span></button>
+  </div>
+
+  <!-- ===================== TOPIC 1 ===================== -->
+  <div id="t1">
+    <section class="card">
+      <div class="kicker">The idea in 10 seconds</div>
+      <h2>Learn "healthy", then measure how far each leaf drifts</h2>
+      <p class="hint">Drag the slider. Each grey dot is a healthy leaf. The blue dot is one plant without water.</p>
+      <div class="row">
+        <svg id="leafViz" viewBox="0 0 360 240" role="img" aria-label="Healthy leaves cluster and a drifting stressed leaf"></svg>
+        <div>
+          <label for="weeks"><b>Weeks without water: <span id="wk">0</span></b></label>
+          <input id="weeks" type="range" min="0" max="5" step="1" value="0">
+          <p style="margin:10px 0 4px;font-size:14px">Stress score</p>
+          <div class="bar"><i id="scoreBar" style="width:2%"></i></div>
+          <div class="verdict" id="leafVerdict"></div>
+          <p class="hint" style="margin-top:10px">The model never sees a "stressed" label. It only knows what <span class="term" tabindex="0" data-tip="Trained only on normal examples. Anything that looks different gets a high score.">one-class</span> healthy looks like, for each species on each day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">The data</div>
+      <h2>12 species, 3 experiments, real heat and drought</h2>
+      <p class="hint">Tap a species. Dashed = being added, still to confirm.</p>
+      <div class="pill-row qa-filters" id="spFilter">
+        <button class="pill" aria-pressed="true" data-f="all">All</button>
+        <button class="pill" aria-pressed="false" data-f="crop">Crops</button>
+        <button class="pill" aria-pressed="false" data-f="tree">Trees</button>
+        <button class="pill" aria-pressed="false" data-f="ph">Grown in the Philippines</button>
+      </div>
+      <div class="pill-row" id="species"></div>
+      <div class="chip-info" id="spInfo">Tap a species to see what it adds.</div>
+      <div class="stat-row" style="margin-top:14px">
+        <div class="stat"><b>~3,700</b><span>leaf spectra</span></div>
+        <div class="stat"><b>128</b><span>greenhouse plants</span></div>
+        <div class="stat"><b>36</b><span>open-air field plots, 3 summers</span></div>
+        <div class="stat"><b>2,000</b><span>colours (wavelengths) per leaf</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">What we found (validation phase)</div>
+      <div class="stat-row">
+        <div class="stat"><b>0.87</b><span>drought after 3+ weeks · beats <span class="term" tabindex="0" data-tip="A simple 2-colour greenness index. Our score must beat it.">NDVI</span> (0.76)</span></div>
+        <div class="stat"><b>0.65</b><span>field heat + less rain · ties the water index</span></div>
+        <div class="stat no"><b>✗</b><span>early warning: NDVI notices drought sooner, so we don't claim it</span></div>
+      </div>
+      <p class="hint" style="margin-top:10px">Numbers are <span class="term" tabindex="0" data-tip="The chance the score ranks a stressed plant above a healthy one. 0.5 = coin flip, 1.0 = perfect.">AUC</span>.</p>
+    </section>
+  </div>
+
+  <!-- ===================== TOPIC 2 ===================== -->
+  <div id="t2" hidden>
+    <section class="card">
+      <div class="kicker">The idea in 10 seconds</div>
+      <h2>A one-number alarm can miss an unusual <em>combination</em></h2>
+      <p class="hint">Each dot is a day. Both alarms flag the same 5% of days. Orange = unusual days only the joint alarm catches. Drag "coupling".</p>
+      <div class="row">
+        <svg id="pairViz" viewBox="0 0 300 300" role="img" aria-label="Days plotted by temperature and humidity, with square and ellipse alarm zones"></svg>
+        <div>
+          <label for="rho"><b><span class="term" tabindex="0" data-tip="How tightly temperature and moisture move together at a place.">Coupling</span>: <span id="rhoV">0.70</span></b></label>
+          <input id="rho" type="range" min="0" max="0.9" step="0.05" value="0.7">
+          <div class="btns">
+            <button class="pill" aria-pressed="true" id="tSq">One-variable alarm (square)</button>
+            <button class="pill" aria-pressed="true" id="tEl">Joint alarm (oval)</button>
+          </div>
+          <div class="stat" style="margin-top:6px"><b id="onlyJ">0</b><span>of the 75 flagged days are caught only by the joint alarm</span></div>
+          <div class="verdict" id="pairVerdict"></div>
+          <div class="legend"><span><i style="background:var(--orange)"></i>joint only</span><span><i style="background:var(--blue)"></i>one-variable only</span><span><i style="background:var(--ink)"></i>both</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">The data · local, and checked</div>
+      <h2>31 Philippine weather stations, 34 years</h2>
+      <p class="hint">Hover or tap a dot. Blue = joint alarm adds something there; red = one-variable alarm is fine.</p>
+      <div class="row">
+        <svg id="phMap" viewBox="0 0 320 380" role="img" aria-label="Philippine stations by latitude and longitude"></svg>
+        <div>
+          <div class="stat-row">
+            <div class="stat"><b>31</b><span>stations, ≥90% complete</span></div>
+            <div class="stat"><b>366,557</b><span>days of real measurements</span></div>
+            <div class="stat"><b>~620</b><span>days to learn each season from</span></div>
+            <div class="stat"><b>AWS</b><span>NOAA open data, a source on the rubric list</span></div>
+          </div>
+          <div class="chip-info" id="stInfo" style="margin-top:12px">Tap a station.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">What we found</div>
+      <div class="stat-row">
+        <div class="stat"><b>28 / 31</b><span>Philippine stations: joint alarm beats chance</span></div>
+        <div class="stat"><b>0.73</b><span>more coupling → more missed days (rank correlation)</span></div>
+        <div class="stat"><b>Manila</b><span>weakest coupling: the one-variable alarm is enough there</span></div>
+      </div>
+      <p class="hint" style="margin-top:10px">First local check, simplified. The 12 world cities from earlier show the same pattern.</p>
+    </section>
+  </div>
+
+  <!-- ===================== Q&A ===================== -->
+  <section class="card">
+    <div class="kicker">If the teacher asks…</div>
+    <h2>Tap a question to see a short answer</h2>
+    <div class="pill-row qa-filters" id="qaFilter">
+      <button class="pill" aria-pressed="true" data-f="all">All for this topic</button>
+      <button class="pill" aria-pressed="false" data-f="consult">Asked at consultation</button>
+      <button class="pill" aria-pressed="false" data-f="data">Data</button>
+      <button class="pill" aria-pressed="false" data-f="method">Method</button>
+      <button class="pill" id="drill">🎲 Random question</button>
+    </div>
+    <div class="qa" id="qa"></div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Say these before they ask</div>
+    <ul class="limits" id="limits"></ul>
+  </section>
+
+  <footer>Details, sources and scripts: Topic_Proposal.md and data_audit/ in this folder.</footer>
+</div>
+<div id="tip"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r()); }
+const tip = $("#tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - 250) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+
+let topic = "t1";
+
+/* ---------- Topic switch ---------- */
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+  topic = b.dataset.topic;
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#t1").hidden = topic !== "t1"; $("#t2").hidden = topic !== "t2";
+  renderQA(); renderLimits();
+}));
+
+/* ---------- Topic 1: drifting leaf ---------- */
+(function () {
+  const svg = $("#leafViz"), r = rng(7), cx = 120, cy = 130;
+  el("ellipse", { cx, cy, rx: 62, ry: 44, fill: "none", stroke: "var(--muted)", "stroke-dasharray": "4 4" }, svg);
+  const t = el("text", { x: cx, y: cy - 54, "text-anchor": "middle", "font-size": 12, fill: "var(--ink2)" }, svg); t.textContent = "healthy zone";
+  for (let i = 0; i < 45; i++) el("circle", { cx: cx + gauss(r) * 24, cy: cy + gauss(r) * 16, r: 4, fill: "var(--dot)" }, svg);
+  const trail = el("line", { x1: cx, y1: cy, x2: cx, y2: cy, stroke: "var(--blue)", "stroke-dasharray": "3 3" }, svg);
+  const dot = el("circle", { cx, cy, r: 8, fill: "var(--blue)", stroke: "var(--card)", "stroke-width": 2 }, svg);
+  const drift = [0.02, 0.08, 0.16, 0.6, 0.85, 1.0];
+  const msg = ["Looks healthy.", "Barely moved. Too early to tell.", "Still near healthy. This is why we make no early-warning claim.", "Outside the healthy zone: ranked as stressed.", "Clearly stressed.", "Far from healthy: top of the stress ranking."];
+  function upd() {
+    const w = +$("#weeks").value, d = drift[w];
+    const x = cx + d * 200, y = cy - d * 60;
+    dot.setAttribute("cx", x); dot.setAttribute("cy", y); trail.setAttribute("x2", x); trail.setAttribute("y2", y);
+    $("#wk").textContent = w; $("#scoreBar").style.width = Math.max(2, d * 100) + "%"; $("#leafVerdict").textContent = msg[w];
+  }
+  $("#weeks").addEventListener("input", upd); upd();
+})();
+
+/* ---------- Topic 1: species ---------- */
+const SPECIES = [
+  ["Bell pepper", "crop", 1, "Greenhouse drought. Grown here as sili. C3 plant."],
+  ["Courgette", "crop", 1, "Greenhouse drought. Same genus as kalabasa. C3 plant."],
+  ["Radish", "crop", 1, "Greenhouse drought. Grown here as labanos. C3 plant."],
+  ["Sorghum", "crop", 1, "Greenhouse drought. C4 plant, a heat-tolerant grain."],
+  ["Foxtail millet", "crop", 1, "Greenhouse drought. Grown here as dawa. C4 plant."],
+  ["Sunflower", "crop", 0, "Greenhouse drought. Oil crop. C3 plant."],
+  ["Hybrid poplar", "tree", 0, "Greenhouse drought. Fast-growing tree."],
+  ["Red maple", "tree", 0, "Open-air warming + less rain, 3 summers."],
+  ["Sugar maple", "tree", 0, "Open-air warming + less rain, 3 summers."],
+  ["Paper birch", "tree", 0, "Open-air field. Strongest heat + drought response (0.81)."],
+  ["Bur oak", "tree", 0, "Open-air warming + less rain, 3 summers."],
+  ["Red oak", "tree", 0, "Open-air warming + less rain, 3 summers."],
+  ["Apple", "tree", 0, "To confirm: climate chambers, drought and heat together (2026 dataset).", 1]
+];
+let spF = "all";
+function renderSpecies() {
+  const box = $("#species"); box.innerHTML = "";
+  SPECIES.filter(s => spF === "all" || (spF === "ph" ? s[2] : s[1] === spF)).forEach(s => {
+    const b = document.createElement("button"); b.className = "pill" + (s[4] ? " dashed" : ""); b.textContent = s[0]; b.setAttribute("aria-pressed", "false");
+    b.onclick = () => { box.querySelectorAll(".pill").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#spInfo").innerHTML = `<b>${s[0]}</b> · ${s[1]} · ${s[3]}`; };
+    box.appendChild(b);
+  });
+}
+document.querySelectorAll("#spFilter .pill").forEach(b => b.onclick = () => { spF = b.dataset.f; document.querySelectorAll("#spFilter .pill").forEach(x => x.setAttribute("aria-pressed", x === b)); renderSpecies(); });
+renderSpecies();
+
+/* ---------- Topic 2: square vs oval ---------- */
+(function () {
+  const svg = $("#pairViz"), N = 1500, S = 34, C = 150;
+  const r = rng(11), e1 = [], e2 = [];
+  for (let i = 0; i < N; i++) { e1.push(gauss(r)); e2.push(gauss(r)); }
+  el("line", { x1: 10, y1: C, x2: 290, y2: C, stroke: "var(--line)" }, svg); el("line", { x1: C, y1: 10, x2: C, y2: 290, stroke: "var(--line)" }, svg);
+  const lx = el("text", { x: 290, y: C - 6, "text-anchor": "end", "font-size": 11, fill: "var(--ink2)" }, svg); lx.textContent = "hotter →";
+  const ly = el("text", { x: C - 6, y: 20, "text-anchor": "end", "font-size": 11, fill: "var(--ink2)" }, svg); ly.textContent = "more humid ↑";
+  const g = el("g", {}, svg);
+  const sq = el("rect", { fill: "none", stroke: "var(--blue)", "stroke-width": 1.5 }, svg);
+  const ov = el("ellipse", { fill: "none", stroke: "var(--orange)", "stroke-width": 1.5 }, svg);
+  const dots = e1.map(() => el("circle", { r: 2 }, g));
+  const q95 = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(0.95 * s.length)]; };
+  function stats(p) {
+    const k = Math.sqrt(1 - p * p), xs = e1, ys = e1.map((v, i) => p * v + k * e2[i]);
+    const m = xs.map((x, i) => Math.max(Math.abs(x), Math.abs(ys[i])));
+    const j = xs.map((x, i) => (x * x - 2 * p * x * ys[i] + ys[i] * ys[i]) / (1 - p * p));
+    const a = q95(m), q = q95(j);
+    return { xs, ys, m, j, a, q, only: j.filter((v, i) => v > q && m[i] <= a).length };
+  }
+  const chance = stats(0).only; // disagreement from shape alone, with no coupling
+  function upd() {
+    const p = +$("#rho").value, { xs, ys, m, j, a, q, only } = stats(p);
+    dots.forEach((d, i) => {
+      const fm = m[i] > a, fj = j[i] > q;
+      d.setAttribute("cx", C + xs[i] * S); d.setAttribute("cy", C - ys[i] * S);
+      d.setAttribute("fill", fm && fj ? "var(--ink)" : fj ? "var(--orange)" : fm ? "var(--blue)" : "var(--dot)");
+      d.setAttribute("r", fm || fj ? 3 : 1.8);
+    });
+    sq.setAttribute("x", C - a * S); sq.setAttribute("y", C - a * S); sq.setAttribute("width", 2 * a * S); sq.setAttribute("height", 2 * a * S);
+    ov.setAttribute("cx", C); ov.setAttribute("cy", C);
+    ov.setAttribute("rx", Math.sqrt(q * (1 + p)) * S); ov.setAttribute("ry", Math.sqrt(q * (1 - p)) * S);
+    ov.setAttribute("transform", `rotate(-45 ${C} ${C})`);
+    sq.style.display = $("#tSq").getAttribute("aria-pressed") === "true" ? "" : "none";
+    ov.style.display = $("#tEl").getAttribute("aria-pressed") === "true" ? "" : "none";
+    $("#rhoV").textContent = p.toFixed(2); $("#onlyJ").textContent = only;
+    $("#pairVerdict").textContent = `${chance} differ just because a square and an oval are different shapes (chance level). Real extra: ${Math.max(0, only - chance)}. ` +
+      (p < 0.3 ? "Weak coupling: the simple alarm is enough." : p < 0.6 ? "Medium coupling: the joint alarm starts to add something." : "Strong coupling: unusual combinations slip past the simple alarm.");
+  }
+  ["tSq", "tEl"].forEach(id => $("#" + id).onclick = e => { const b = e.currentTarget; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); upd(); });
+  $("#rho").addEventListener("input", upd); upd();
+})();
+
+/* ---------- Topic 2: Philippine stations ---------- */
+(function () {
+  const ST = [["Aparri",18.367,0.826,0.351,11749],["Alabat",14.1,0.804,0.3,11506],["Iba",15.333,0.767,0.579,11669],["Tayabas",14.017,0.728,0.234,11921],["Tuguegarao",17.638,0.707,0.239,11210],["Baguio",16.375,0.682,0.243,12214],["Dagupan",16.083,0.667,0.249,12136],["Hinatuan",8.367,0.657,0.168,11325],["Guiuan",11.036,0.638,0.139,11732],["Legazpi",13.157,0.634,0.13,12115],["Virac",13.576,0.633,0.122,11978],["Dipolog",8.601,0.616,0.309,11774],["Dumaguete",9.334,0.603,0.143,11922],["Surigao",9.783,0.584,0.181,11616],["Calapan",13.417,0.578,0.024,12026],["Daet",14.129,0.541,0.066,12105],["Masbate",12.369,0.54,0.202,11874],["Laoag",18.178,0.531,0.12,11933],["Catarman",12.502,0.502,0.122,11615],["Butuan",8.95,0.498,0.221,11475],["Malaybalay",8.15,0.492,0.117,11955],["Zamboanga",6.922,0.486,0.124,12224],["Puerto Princesa",9.742,0.434,0.128,12200],["Infanta",14.75,0.427,-0.008,11782],["Davao",7.126,0.425,0.145,12294],["Catbalogan",11.783,0.347,0.148,11485],["Cebu (Mactan)",10.308,0.344,0.13,12225],["Tagbilaran",9.664,0.34,-0.031,11282],["San Jose",12.362,0.336,0.094,11212],["Science Garden, QC",14.65,0.319,0.11,11610],["Manila (NAIA)",14.509,0.265,-0.016,12393]];
+  const LON = {"Aparri":121.633,"Alabat":122.017,"Iba":119.967,"Tayabas":121.6,"Tuguegarao":121.731,"Baguio":120.62,"Dagupan":120.35,"Hinatuan":126.333,"Guiuan":125.742,"Legazpi":123.746,"Virac":124.206,"Dipolog":123.334,"Dumaguete":123.3,"Surigao":125.483,"Calapan":121.183,"Daet":122.98,"Masbate":123.629,"Laoag":120.532,"Catarman":124.636,"Butuan":125.483,"Malaybalay":125.133,"Zamboanga":122.06,"Puerto Princesa":118.759,"Infanta":121.65,"Davao":125.646,"Catbalogan":124.883,"Cebu (Mactan)":123.979,"Tagbilaran":123.853,"San Jose":121.047,"Science Garden, QC":121.05,"Manila (NAIA)":121.02};
+  const svg = $("#phMap"), X = lon => 20 + (lon - 117.5) / 9.5 * 280, Y = lat => 20 + (19.5 - lat) / 13.5 * 340;
+  [["Luzon", 16.8, 118.2], ["Visayas", 11.6, 118.6], ["Mindanao", 7.6, 118.6]].forEach(([n, la, lo]) => { const t = el("text", { x: X(lo), y: Y(la), "font-size": 13, "font-weight": 700, fill: "var(--ink2)" }, svg); t.textContent = n; });
+  ST.forEach(s => {
+    const c = el("circle", { cx: X(LON[s[0]]), cy: Y(s[1]), r: 6.5, fill: s[3] > 0 ? "var(--blue)" : "var(--red)", stroke: "var(--card)", "stroke-width": 1.5, tabindex: 0, style: "cursor:pointer" }, svg);
+    const html = `<b>${s[0]}</b><br>${s[4].toLocaleString()} days · coupling ${s[2].toFixed(2)}<br>${s[3] > 0 ? "Joint alarm adds +" + s[3].toFixed(2) + " above chance" : "One-variable alarm is enough here"}`;
+    c.addEventListener("mousemove", e => showTip(e, html)); c.addEventListener("mouseleave", hideTip);
+    const pick = () => { $("#stInfo").innerHTML = html; }; c.addEventListener("click", pick); c.addEventListener("focus", pick);
+  });
+})();
+
+/* ---------- Q&A ---------- */
+const QA = {
+  t1: [
+    ["consult", "Why only a few species?", "Few public experiments have everything we need: full leaf spectra, a real heat or drought treatment, healthy controls and plant IDs. We screened them and kept every one that qualified: 12 species, with a 13th (apple) being checked."],
+    ["consult", "Doesn't a small number of species weaken the results?", "We count plants, not species: 128 greenhouse plants and 36 field plots over 3 summers. Each species gets its own model, and we report each one separately."],
+    ["data", "Why not Philippine plants?", "No open Philippine leaf-spectra stress dataset exists. But pepper (sili), radish (labanos), sorghum, foxtail millet (dawa) and the squash family are grown here, and the method refits on any farm's own healthy plants."],
+    ["data", "Is the data credible?", "Yes. It comes from published, peer-reviewed experiments with open licences: Burnett 2021 (J. Exp. Bot.) on EcoSIS, and B4WarmED (Ecology 2025) at the University of Minnesota."],
+    ["method", "Is this really unsupervised?", "The model never sees a 'stressed' label. It learns only from healthy plants. That is one-class anomaly detection."],
+    ["method", "Why not just use NDVI?", "NDVI uses 2 of about 2,000 colours and one threshold for every species. Our score beat it on developed drought (0.87 vs 0.76)."],
+    ["method", "Can it warn farmers early?", "No, and we say so. NDVI notices drought sooner. Our tool ranks which plants cope worst."],
+    ["method", "Why compare each leaf to healthy leaves from the same day?", "Leaves change with season and weather. Same-day healthy leaves remove that drift, so only stress is left."],
+    ["method", "Why add an autoencoder and Isolation Forest?", "To test whether a more flexible model beats the simple one. If it doesn't, the simple one wins, and that's a valid result."],
+    ["method", "Why is this your priority topic?", "It is tested on real heat and drought treatments, and it has a direct use: showing which plants and varieties hold up."]
+  ],
+  t2: [
+    ["consult", "Is the dataset sufficient?", "Yes. 31 stations, 34 years, 366,557 days. Each season has about 620 days to learn from, and the model needs at most 14 numbers."],
+    ["consult", "Where is the local data?", "NOAA's daily records from 31 Philippine weather stations, free on AWS. We already ran a first test: 28 of 31 stations show the effect."],
+    ["data", "Why not get data from PAGASA directly?", "PAGASA daily records need a formal request. NOAA openly shares the same stations."],
+    ["data", "Any problems in the data?", "Yes. A few stations changed over time (Iba, for example). We test for those breaks and cross-check each station with ERA5 reanalysis."],
+    ["data", "Why keep the world cities?", "They show the pattern is general, not a Philippine fluke."],
+    ["method", "Why dewpoint, not humidity %?", "Humidity % drops when it gets hotter, by definition, which fakes a link. Dewpoint measures the actual moisture."],
+    ["method", "Isn't this just the heat index?", "The heat index blends two numbers into one. We ask where a one-variable alarm is good enough, and where it isn't."],
+    ["method", "Why compare against chance?", "Two different alarm shapes disagree even on random data. We only count the disagreement beyond that."],
+    ["method", "Why the same 5% alert rate for both?", "So no alarm wins just by raising more alarms."],
+    ["method", "Why is it only the backup?", "It is fully local and its data is already checked. Topic 1 has a more direct adaptation use, so it leads."]
+  ]
+};
+let qaF = "all";
+function renderQA() {
+  const box = $("#qa"); box.innerHTML = "";
+  QA[topic].filter(q => qaF === "all" || q[0] === qaF).forEach(q => {
+    const b = document.createElement("button"); b.className = "q"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML = (q[0] === "consult" ? '<span class="badge">Asked at consultation</span>' : "") + `<span class="qt">${q[1]}</span><span class="more">tap to answer</span><span class="a">${q[2]}</span>`;
+    b.onclick = () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
+    box.appendChild(b);
+  });
+}
+document.querySelectorAll("#qaFilter .pill[data-f]").forEach(b => b.onclick = () => { qaF = b.dataset.f; document.querySelectorAll("#qaFilter .pill[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderQA(); });
+$("#drill").onclick = () => {
+  qaF = "all"; document.querySelectorAll("#qaFilter .pill[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all")); renderQA();
+  const cards = [...document.querySelectorAll("#qa .q")]; cards.forEach(c => c.hidden = true);
+  const c = cards[Math.floor(Math.random() * cards.length)]; c.hidden = false; c.setAttribute("aria-expanded", "false");
+};
+
+/* ---------- Limits ---------- */
+const LIM = {
+  t1: ["Not an early-warning tool: NDVI sees drought first.", "In the field it ties a simple water index (NDWI); it doesn't beat it.", "Needs healthy control plants; it fails without them.", "Tested on temperate species only; local crops are future work."],
+  t2: ["First local check is simplified (2 variables).", "Some stations changed over time; we screen for breaks.", "We don't claim the extra days are more harmful yet.", "Station data, not every barangay: coverage is 31 points."]
+};
+function renderLimits() { $("#limits").innerHTML = LIM[topic].map(x => `<li>${x}</li>`).join(""); }
+
+renderQA(); renderLimits();
+</script>
+</body>
+</html>
