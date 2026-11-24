@@ -39,7 +39,6 @@ h2{font-size:20px;margin:0 0 4px}
 .tab .tag{color:#fff;font-size:11px}
 .tab .tag.alt{color:var(--bg)}
 section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:var(--shadow)}
-.kicker{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .hint{color:var(--ink2);font-size:13px;margin:4px 0 12px}
 .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
 .row>*{flex:1 1 300px;min-width:0}
@@ -54,7 +53,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .pill{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
 .pill[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
 .pill.dashed{border-style:dashed}
-.chip-info{margin-top:12px;border-left:3px solid var(--blue);padding:8px 12px;background:var(--blue-soft);border-radius:0 8px 8px 0;min-height:44px;font-size:14px}
+.chip-info{margin-top:12px;padding:10px 12px;background:var(--blue-soft);border-radius:8px;min-height:44px;font-size:14px}
 .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s}
 .verdict{font-weight:600;margin-top:8px}
@@ -93,7 +92,6 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
   <!-- ===================== TOPIC 1 ===================== -->
   <div id="t1">
     <section class="card">
-      <div class="kicker">The idea in 10 seconds</div>
       <h2>Learn "healthy", then measure how far each leaf drifts</h2>
       <p class="hint">Drag the slider. Each grey dot is a healthy leaf. The blue dot is one plant without water.</p>
       <div class="row">
@@ -110,7 +108,6 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
     </section>
 
     <section class="card">
-      <div class="kicker">The data</div>
       <h2>12 species, 3 experiments, real heat and drought</h2>
       <p class="hint">Tap a species. Dashed = being added, still to confirm.</p>
       <div class="pill-row qa-filters" id="spFilter">
@@ -130,7 +127,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
     </section>
 
     <section class="card">
-      <div class="kicker">What we found (validation phase)</div>
+      <h2 style="margin-bottom:12px">What we found (validation phase)</h2>
       <div class="stat-row">
         <div class="stat"><b>0.87</b><span>drought after 3+ weeks · beats <span class="term" tabindex="0" data-tip="A simple 2-colour greenness index. Our score must beat it.">NDVI</span> (0.76)</span></div>
         <div class="stat"><b>0.65</b><span>field heat + less rain · ties the water index</span></div>
@@ -143,7 +140,6 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
   <!-- ===================== TOPIC 2 ===================== -->
   <div id="t2" hidden>
     <section class="card">
-      <div class="kicker">The idea in 10 seconds</div>
       <h2>A one-number alarm can miss an unusual <em>combination</em></h2>
       <p class="hint">Each dot is a day. Both alarms flag the same 5% of days. Orange = unusual days only the joint alarm catches. Drag "coupling".</p>
       <div class="row">
@@ -163,7 +159,6 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
     </section>
 
     <section class="card">
-      <div class="kicker">The data · local, and checked</div>
       <h2>31 Philippine weather stations, 34 years</h2>
       <p class="hint">Hover or tap a dot. Blue = joint alarm adds something there; red = one-variable alarm is fine.</p>
       <div class="row">
@@ -181,7 +176,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
     </section>
 
     <section class="card">
-      <div class="kicker">What we found</div>
+      <h2 style="margin-bottom:12px">What we found</h2>
       <div class="stat-row">
         <div class="stat"><b>28 / 31</b><span>Philippine stations: joint alarm beats chance</span></div>
         <div class="stat"><b>0.73</b><span>more coupling → more missed days (rank correlation)</span></div>
@@ -193,7 +188,6 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
 
   <!-- ===================== Q&A ===================== -->
   <section class="card">
-    <div class="kicker">If the teacher asks…</div>
     <h2>Tap a question to see a short answer</h2>
     <div class="pill-row qa-filters" id="qaFilter">
       <button class="pill" aria-pressed="true" data-f="all">All for this topic</button>
@@ -206,7 +200,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px}
   </section>
 
   <section class="card">
-    <div class="kicker">Say these before they ask</div>
+    <h2 style="margin-bottom:12px">Say these before they ask</h2>
     <ul class="limits" id="limits"></ul>
   </section>
 
