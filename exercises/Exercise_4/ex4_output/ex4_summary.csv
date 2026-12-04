@@ -1,0 +1,8 @@
+Question,Result,Value
+1. Groups without labels,Purity of the clusters (checked with the hidden labels),0.931
+2. Approaches,PCA: information kept with 2 of 16 features,0.559
+2. Approaches,Association: number of strong rules,12
+3. Evaluation (k = 7),Silhouette score (higher is better),0.378
+3. Evaluation (k = 7),Davies-Bouldin index (lower is better),1.12
+3. Evaluation (k = 7),Calinski-Harabasz index (higher is better),36.9
+3. Evaluation (k = 2..10),Best k: Silhouette / Davies-Bouldin / Calinski-Harabasz,9 / 9 / 2
