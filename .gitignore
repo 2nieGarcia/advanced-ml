@@ -2,18 +2,14 @@
 .venv/
 .vscode/
 .playwright-mcp/
+.impeccable/
 __pycache__/
 .ipynb_checkpoints/
 
-# Teacher's exercise repo (separate clone, read-only for us)
-SY.26-27_CCADMACL_EXERCISES/
-
-# Course documents from the faculty
-FINAL_PROJECT/RUBRICS/
-
-# Duplicate kept at the root until it is cleaned up; the tracked copy is in exercises/Exercise_2/
-/Feature_Selection_80-20.html
+# Everything kept on this machine only: teacher's exercise repo clone,
+# faculty rubrics, old drafts, proposal docx/pdf drafts and their build script
+.local/
 
 # Downloaded raw data (re-download with the audit scripts)
-FINAL_PROJECT/data_audit/raw/
+final_project/data_audit/raw/
 *.Rdata

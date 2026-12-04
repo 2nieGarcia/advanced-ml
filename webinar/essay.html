@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Garcia_COM242_Class-Exchange-Webinar</title>
+<style>
+  @page { size: Letter; margin: 1in; }
+  body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #000; }
+  .meta p { margin: 0; }
+  h1 { font-size: 14pt; text-align: center; margin: 16px 0 12px; }
+  p.body { text-indent: 0.5in; text-align: justify; margin: 0 0 6px; }
+</style></head>
+<body>
+<div class="meta">
+  <p>Antonio B. Garcia Jr.</p>
+  <p>COM242</p>
+  <p>November 27, 2026</p>
+</div>
+
+<h1>Class Exchange Webinar: Key Takeaways</h1>
+
+<p class="body">Before the webinar, I thought supervised and unsupervised learning were different mainly because of the data. One has labels and the other doesn't. What I learned is that it really comes down to what question you want answered. They showed this with one customer dataset that only had annual income and spending score. When the goal was to predict which category a new customer belongs to, they used a Random Forest classifier. When there were no categories at all and the goal was just to see if customers naturally form groups, they used K-means. Same data, different question, different approach. That made the difference click for me more than any definition did.</p>
+
+<p class="body">I also understand K-means better now. You pick how many clusters you want, place some starting centroids, assign every point to the closest one, then move each centroid to the average of its points. You keep repeating that until nothing changes anymore. "Closest" usually means Euclidean distance, which is basically the Pythagorean theorem. Manhattan distance is the other option, where you count the blocks instead, like 4 blocks plus 3 blocks equals 7. One thing I didn't think about before is scaling. If one feature has much bigger numbers than the other, it takes over the distance calculation, so the data should be standardized first.</p>
+
+<p class="body">The part I found most useful was how to tell if the clusters are actually good. With supervised learning you can just check accuracy, but clustering has no answer key. Instead you use the elbow method and the silhouette score, which goes from -1 to 1. A score near 1 means the clusters are well separated and a score near 0 means they overlap. I also learned that inertia will always go down when you add more clusters, so a low inertia doesn't automatically mean a better result. Another thing that surprised me is that cluster numbers like 0, 1, and 2 don't mean anything. Cluster 0 isn't the best or the most important one. You still have to look at each group yourself and figure out what it represents.</p>
+
+<p class="body">My main takeaway is that clustering helps you find patterns, but it doesn't make the decision for you. In the delivery example, the clusters could suggest service zones, but things like traffic, demand, and cost still have to be considered before deciding anything. Next time I work on a clustering problem, I want to scale my features first, try a few values of K, and check the silhouette score together with the plot instead of trusting just one number.</p>
+</body></html>
