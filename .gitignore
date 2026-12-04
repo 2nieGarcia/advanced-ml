@@ -10,6 +10,6 @@ __pycache__/
 # faculty rubrics, old drafts, proposal docx/pdf drafts and their build script
 .local/
 
-# Downloaded raw data (re-download with the audit scripts)
-final_project/data_audit/raw/
+# Final project kept local only
+final_project/
 *.Rdata
